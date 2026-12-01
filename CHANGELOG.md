@@ -2,7 +2,7 @@
 
 Zmiany na publicznej stronie, najnowsze na górze. Data to dzień wdrożenia na produkcję (https://siatkowka.tswisla.pl). Historia od 6.11.2026, wcześniejsze zmiany są w `git log`.
 
-## Do wdrożenia
+## 2026-12-01
 
 ### Dodane
 
