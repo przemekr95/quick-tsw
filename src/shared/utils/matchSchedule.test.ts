@@ -10,6 +10,7 @@ import {
   getScheduleCutoff,
   getSeasonSchedule,
   getSetsWon,
+  ownForm,
   toKickoffIso,
 } from './matchSchedule';
 
@@ -356,5 +357,38 @@ describe('formatCompetitionLabel', () => {
     const match = buildMatch({ round: undefined, competition: 'Sparing' });
 
     expect(formatCompetitionLabel(match)).toBe('Sparing');
+  });
+});
+
+describe('ownForm', () => {
+  const LOSS_IN_FIVE = buildResult([25, 20], [20, 25], [25, 22], [22, 25], [13, 15]);
+
+  it('reads league results from the oldest, skipping sparrings and unplayed matches', () => {
+    const matches = [
+      buildMatch({ matchDate: '2026-11-28', result: LOSS_IN_FIVE }),
+      buildMatch({ matchDate: '2026-11-07', result: STRAIGHT_SETS_WIN }),
+      buildMatch({
+        round: undefined,
+        competition: 'Sparing',
+        matchDate: '2026-11-20',
+        result: LOSS_IN_FIVE,
+      }),
+      buildMatch({ matchDate: '2026-12-05' }),
+      buildMatch({ matchDate: '2026-11-14', result: STRAIGHT_SETS_WIN }),
+    ];
+
+    expect(ownForm(matches)).toEqual(['W', 'W', 'P']);
+  });
+
+  it('keeps only the last 5 league matches', () => {
+    const matches = Array.from({ length: 7 }, (_, index) =>
+      buildMatch({
+        matchDate: `2026-11-${String(10 + index).padStart(2, '0')}`,
+        result: index < 2 ? LOSS_IN_FIVE : STRAIGHT_SETS_WIN,
+      }),
+    );
+
+    expect(ownForm(matches)).toEqual(['W', 'W', 'W', 'W', 'W']);
+    expect(ownForm([])).toEqual([]);
   });
 });

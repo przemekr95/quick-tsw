@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { PlayedMatch } from '../../../shared/types/domain';
 import { RecentResultsSection } from './RecentResultsSection';
@@ -97,5 +97,20 @@ describe('RecentResultsSection', () => {
     expect(screen.getByText('Sparing')).toBeInTheDocument();
     expect(screen.getByText('2:3')).toBeInTheDocument();
     expect(screen.queryByText(/^Kolejka/)).not.toBeInTheDocument();
+  });
+
+  it('shows our form next to the heading only when there is one', () => {
+    render(<RecentResultsSection form={['W', 'P', 'W']} results={results} />);
+
+    const form = screen.getByRole('list', { name: 'Nasza forma' });
+    expect(
+      within(form)
+        .getAllByRole('listitem')
+        .map((item) => item.textContent),
+    ).toEqual(['W', 'P', 'W']);
+    cleanup();
+
+    render(<RecentResultsSection results={results} />);
+    expect(screen.queryByText('Nasza forma')).not.toBeInTheDocument();
   });
 });

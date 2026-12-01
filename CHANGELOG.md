@@ -2,6 +2,12 @@
 
 Zmiany na publicznej stronie, najnowsze na górze. Data to dzień wdrożenia na produkcję (https://siatkowka.tswisla.pl). Historia od 6.11.2026, wcześniejsze zmiany są w `git log`.
 
+## Do wdrożenia
+
+### Dodane
+
+- Ostatnie wyniki: „Nasza forma” przy nagłówku – 5 ostatnich meczów ligowych (bez sparingów), od najstarszego, liczona z wyników meczów. Forma rywala przy najbliższym meczu bez zmian (z panelu).
+
 ## 2026-11-26
 
 ### Zmienione

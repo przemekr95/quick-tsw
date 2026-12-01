@@ -1,4 +1,10 @@
-import type { MatchLocation, MatchResult, PlayedMatch, UpcomingMatch } from '../types/domain';
+import type {
+  MatchFormResult,
+  MatchLocation,
+  MatchResult,
+  PlayedMatch,
+  UpcomingMatch,
+} from '../types/domain';
 
 const WARSAW_TIME_ZONE = 'Europe/Warsaw';
 
@@ -155,6 +161,29 @@ export function getRecentResults(
     .filter((match): match is PlayedMatch => match.result !== undefined)
     .sort((a, b) => b.matchDate.localeCompare(a.matchDate))
     .slice(0, limit);
+}
+
+const OWN_FORM_LIMIT = 5;
+
+/**
+ * Nasza forma z wyników meczów ligowych (z kolejką; sparingi jej nie mają), od najstarszego:
+ * W – wygrana, P – porażka. Liczona z wyników, nie z formy wpisywanej w panelu przy tabeli.
+ */
+export function ownForm(
+  matches: UpcomingMatch[],
+  limit: number = OWN_FORM_LIMIT,
+): MatchFormResult[] {
+  return matches
+    .filter(
+      (match): match is PlayedMatch => match.result !== undefined && match.round !== undefined,
+    )
+    .sort((a, b) => b.matchDate.localeCompare(a.matchDate))
+    .slice(0, limit)
+    .reverse()
+    .map((match) => {
+      const setsWon = getSetsWon(match.result);
+      return setsWon > match.result.sets.length - setsWon ? 'W' : 'P';
+    });
 }
 
 export function getSetsWon(result: MatchResult): number {
