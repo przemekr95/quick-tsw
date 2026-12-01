@@ -10,7 +10,7 @@ import type {
 import { PartialDataNotice } from '../../../shared/components/PartialDataNotice';
 import { StructuredData } from '../../../shared/components/StructuredData';
 import { useSeasonSchedule } from '../../../shared/hooks';
-import { getRecentResults } from '../../../shared/utils/matchSchedule';
+import { getRecentResults, ownForm } from '../../../shared/utils/matchSchedule';
 import { pickRandomItems } from '../../../shared/utils/random';
 import { opponentForm } from '../../../shared/utils/standings';
 import { siteBaseUrl } from '../../../shared/utils/sitePages';
@@ -73,6 +73,7 @@ export function ClubInfo(props: ClubInfoProps) {
   const schedule = useSeasonSchedule(matches);
   const [nextMatch, ...remainingMatches] = schedule;
   const recentResults = useMemo(() => getRecentResults(matches ?? []), [matches]);
+  const form = useMemo(() => ownForm(matches ?? []), [matches]);
   const nextMatchEvent = nextMatchJsonLd(siteBaseUrl(), nextMatch);
   const missingMessage = missingDataMessage(props);
 
@@ -107,7 +108,7 @@ export function ClubInfo(props: ClubInfoProps) {
 
             <UpcomingMatchesSection matches={remainingMatches} />
 
-            <RecentResultsSection results={recentResults} />
+            <RecentResultsSection form={form} results={recentResults} />
           </>
         )}
 

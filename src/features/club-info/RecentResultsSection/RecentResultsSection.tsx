@@ -1,4 +1,5 @@
-import type { PlayedMatch } from '../../../shared/types/domain';
+import { MatchForm } from '../../../shared/components/MatchForm';
+import type { MatchFormResult, PlayedMatch } from '../../../shared/types/domain';
 import {
   formatMatchDate,
   formatRoundLabel,
@@ -9,15 +10,22 @@ import styles from './RecentResultsSection.module.scss';
 
 interface RecentResultsSectionProps {
   results: PlayedMatch[];
+  /** Nasza forma z ostatnich meczów ligowych, od najstarszego. Pusta = nie pokazujemy. */
+  form?: MatchFormResult[];
 }
 
-export function RecentResultsSection({ results }: RecentResultsSectionProps) {
+export function RecentResultsSection({ results, form = [] }: RecentResultsSectionProps) {
   return (
-    <section aria-labelledby="ostatnie-wyniki-heading" className={styles.section} id="ostatnie-wyniki">
+    <section
+      aria-labelledby="ostatnie-wyniki-heading"
+      className={styles.section}
+      id="ostatnie-wyniki"
+    >
       <div className={styles.heading}>
         <h2 className={styles.title} id="ostatnie-wyniki-heading">
           Ostatnie wyniki
         </h2>
+        {form.length > 0 && <MatchForm form={form} label="Nasza forma" />}
       </div>
 
       {results.length === 0 ? (

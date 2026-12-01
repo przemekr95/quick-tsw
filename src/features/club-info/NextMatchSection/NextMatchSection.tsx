@@ -1,4 +1,5 @@
 import { useMatchCountdown } from '../../../shared/hooks';
+import { MatchForm } from '../../../shared/components/MatchForm';
 import type { MatchFormResult, UpcomingMatch } from '../../../shared/types/domain';
 import {
   formatCompetitionLabel,
@@ -12,12 +13,6 @@ interface NextMatchSectionProps {
   match: UpcomingMatch;
   form: MatchFormResult[];
 }
-
-const formResultClassName: Record<MatchFormResult, string> = {
-  W: styles.win,
-  P: styles.loss,
-  '-': styles.none,
-};
 
 export function NextMatchSection({ match, form }: NextMatchSectionProps) {
   const countdown = useMatchCountdown(toKickoffIso(match));
@@ -55,16 +50,7 @@ export function NextMatchSection({ match, form }: NextMatchSectionProps) {
           <p className={styles.countdownPending}>Godzina meczu zostanie ogłoszona wkrótce.</p>
         )}
 
-        <div className={styles.form}>
-          <p className={styles.formLabel}>Forma rywala</p>
-          <ul className={styles.formList}>
-            {form.map((result, index) => (
-              <li className={formResultClassName[result]} key={`${result}-${index}`}>
-                {result}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <MatchForm form={form} label="Forma rywala" />
       </div>
     </section>
   );
