@@ -21,13 +21,19 @@ export function StaffSection({ staff }: StaffSectionProps) {
 
       <ul className={styles.grid}>
         {staff.map((member) => (
-          <li className={styles.card} key={`${member.role}-${member.lastName}`}>
+          <li
+            className={member.hoverPhotoSrc ? `${styles.card} ${styles.cardSwap}` : styles.card}
+            key={`${member.role}-${member.lastName}`}
+          >
             <img
               alt={`Zdjęcie ${roleGenitiveForm[member.role]} ${member.firstName} ${member.lastName}`}
               className={styles.image}
               loading="lazy"
               src={member.photoSrc}
             />
+            {member.hoverPhotoSrc && (
+              <img alt="" className={styles.hoverImage} loading="lazy" src={member.hoverPhotoSrc} />
+            )}
             <div className={styles.meta}>
               <p className={styles.role}>{member.role}</p>
               <p className={styles.name}>

@@ -1,7 +1,11 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { cleanup, render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import type { StaffMember } from '../../../shared/types/domain';
 import { StaffSection } from './StaffSection';
+
+afterEach(() => {
+  cleanup();
+});
 
 const staff: StaffMember[] = [
   {
@@ -27,5 +31,17 @@ describe('StaffSection', () => {
     expect(screen.getByText('Trener')).toBeInTheDocument();
     expect(screen.getByText('Piotr Wiśniewski')).toBeInTheDocument();
     expect(screen.getByText('Statystyk')).toBeInTheDocument();
+  });
+
+  it('adds the second photo, hidden from screen readers, when a staff member has one', () => {
+    const hoverPhotoSrc = '/images/team/anna_nowak_2.jpg';
+
+    render(<StaffSection staff={[{ ...staff[0], hoverPhotoSrc }, staff[1]]} />);
+
+    const [withSecondPhoto, withoutSecondPhoto] = screen.getAllByRole('listitem');
+
+    expect(within(withSecondPhoto).getAllByRole('img')).toHaveLength(1);
+    expect(within(withSecondPhoto).getByRole('presentation')).toHaveAttribute('src', hoverPhotoSrc);
+    expect(within(withoutSecondPhoto).queryByRole('presentation')).not.toBeInTheDocument();
   });
 });

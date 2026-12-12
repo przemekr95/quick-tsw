@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, runnerImport, type Plugin } from 'vite';
+import { hoverPhotos } from './vite-plugins/hoverPhotos.ts';
 
 interface SeoFilesModule {
   buildSeoFiles: (templateHtml: string, siteUrl: string) => { fileName: string; source: string }[];
@@ -51,7 +52,7 @@ export default defineConfig(({ command, mode }) => {
   }
 
   return {
-    plugins: [react(), seoFiles(siteUrl)],
+    plugins: [react(), hoverPhotos(), seoFiles(siteUrl)],
     server: {
       proxy: {
         '/api': {

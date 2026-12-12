@@ -35,6 +35,7 @@ export interface Player {
   number: number;
   position: PlayerPosition;
   photoSrc: string;
+  hoverPhotoSrc?: string;
   description?: string | null;
   profileUrl?: string;
 }
@@ -46,6 +47,7 @@ export interface StaffMember {
   firstName: string;
   lastName: string;
   photoSrc: string;
+  hoverPhotoSrc?: string;
 }
 
 export type CoordinatorRole = 'Koordynator sekcji' | 'Zastępca koordynatora';

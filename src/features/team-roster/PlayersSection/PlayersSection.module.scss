@@ -1,3 +1,4 @@
+@use '../../../shared/theme/photoSwap' as swap;
 @use '../../../shared/theme/sectionHeading' as sh;
 
 .section {
@@ -69,13 +70,16 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(1.05) contrast(1.03);
+  filter: swap.$filter;
   transition: transform 420ms ease;
 
-  .cardLinked:hover &,
-  .cardLinked:focus-within & {
+  .cardLinked:is(:hover, :has(:focus-visible)) & {
     transform: scale(1.04);
   }
+}
+
+.cardSwap {
+  @include swap.card('.image', '.hoverImage');
 }
 
 .card::after {
@@ -90,6 +94,7 @@
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: radial-gradient(120% 90% at 100% 0%, rgb(0 0 0 / 55%) 0%, transparent 60%);
   pointer-events: none;
 }
@@ -150,8 +155,7 @@
     color 160ms ease,
     transform 160ms ease;
 
-  .cardLinked:hover &,
-  .cardLinked:focus-within & {
+  .cardLinked:is(:hover, :has(:focus-visible)) & {
     color: var(--color-accent);
     transform: translate(2px, -2px);
   }
