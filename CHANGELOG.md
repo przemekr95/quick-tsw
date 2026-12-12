@@ -2,18 +2,23 @@
 
 Zmiany na publicznej stronie, najnowsze na górze. Data to dzień wdrożenia na produkcję (https://siatkowka.tswisla.pl). Historia od 6.11.2026, wcześniejsze zmiany są w `git log`.
 
-## 2026-12-01
+## 2026-12-12
 
 ### Dodane
 
 - Drużyna: po najechaniu na kartę zawodnika lub członka sztabu pojawia się drugie zdjęcie, z efektem zmiany ostrości. Karty bez drugiego zdjęcia bez zmian.
-- Ostatnie wyniki: „Nasza forma” przy nagłówku – 5 ostatnich meczów ligowych (bez sparingów), od najstarszego, liczona z wyników meczów. Forma rywala przy najbliższym meczu bez zmian (z panelu).
 
 ### Zmienione
 
 - Klub: najbliższy mecz wyżej, zaraz pod opisem klubu (nad „Poznaj drużynę”).
 - Drużyna: nowe zdjęcia zawodników i sztabu.
 - Kontakt: koordynator sekcji (Przemysław Rura) ma swoje zdjęcie zamiast zdjęcia zastępczego.
+
+## 2026-12-01
+
+### Dodane
+
+- Ostatnie wyniki: „Nasza forma” przy nagłówku – 5 ostatnich meczów ligowych (bez sparingów), od najstarszego, liczona z wyników meczów. Forma rywala przy najbliższym meczu bez zmian (z panelu).
 
 ## 2026-11-26
 
