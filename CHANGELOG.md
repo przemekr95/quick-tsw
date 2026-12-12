@@ -11,6 +11,7 @@ Zmiany na publicznej stronie, najnowsze na górze. Data to dzień wdrożenia na 
 
 ### Zmienione
 
+- Klub: najbliższy mecz wyżej, zaraz pod opisem klubu (nad „Poznaj drużynę”).
 - Drużyna: nowe zdjęcia zawodników i sztabu.
 - Kontakt: koordynator sekcji (Przemysław Rura) ma swoje zdjęcie zamiast zdjęcia zastępczego.
 

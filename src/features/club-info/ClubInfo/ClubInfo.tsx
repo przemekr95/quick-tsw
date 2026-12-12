@@ -89,6 +89,14 @@ export function ClubInfo(props: ClubInfoProps) {
             imageSrc={aboutImage.src}
           />
 
+          {matches && nextMatch && (
+            <NextMatchSection
+              form={opponentForm(standings, nextMatch.opponent, landingContent.matchForm)}
+              match={nextMatch}
+            />
+          )}
+          {matches && nextMatchEvent && <StructuredData data={nextMatchEvent} />}
+
           {players && <RosterSection players={rosterPreview} />}
 
           <JoinSection recruitmentPaths={landingContent.recruitmentPaths} />
@@ -98,14 +106,6 @@ export function ClubInfo(props: ClubInfoProps) {
 
         {matches && (
           <>
-            {nextMatch && (
-              <NextMatchSection
-                form={opponentForm(standings, nextMatch.opponent, landingContent.matchForm)}
-                match={nextMatch}
-              />
-            )}
-            {nextMatchEvent && <StructuredData data={nextMatchEvent} />}
-
             <UpcomingMatchesSection matches={remainingMatches} />
 
             <RecentResultsSection form={form} results={recentResults} />
