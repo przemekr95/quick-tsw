@@ -1,0 +1,69 @@
+$filter: saturate(1.05) contrast(1.03);
+$blur: 12px;
+$focus-ease: cubic-bezier(0.16, 1, 0.3, 1);
+$fade-ease: cubic-bezier(0.45, 0, 0.55, 1);
+
+@mixin card($image, $hover-image) {
+  #{$hover-image} {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    #{$image} {
+      filter: $filter blur(0);
+      transition:
+        filter 240ms $focus-ease 80ms,
+        transform 280ms ease;
+    }
+
+    #{$hover-image} {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      filter: $filter blur($blur);
+      transform: scale(1.06);
+      transition:
+        opacity 160ms $fade-ease 40ms,
+        filter 140ms ease-out,
+        transform 280ms ease;
+    }
+
+    &:is(:hover, :has(:focus-visible)) {
+      #{$image} {
+        filter: $filter blur($blur);
+        transform: scale(1.06);
+        transition:
+          filter 200ms $focus-ease,
+          transform 420ms $focus-ease;
+      }
+
+      #{$hover-image} {
+        opacity: 1;
+        filter: $filter blur(0);
+        transform: scale(1);
+        transition:
+          opacity 180ms $fade-ease 70ms,
+          filter 340ms $focus-ease 180ms,
+          transform 540ms $focus-ease 70ms;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #{$hover-image},
+    &:is(:hover, :has(:focus-visible)) #{$image},
+    &:is(:hover, :has(:focus-visible)) #{$hover-image} {
+      filter: $filter;
+      transform: none;
+    }
+
+    #{$hover-image},
+    &:is(:hover, :has(:focus-visible)) #{$hover-image} {
+      transition: opacity 200ms ease;
+    }
+  }
+}

@@ -77,6 +77,7 @@ src/
       partnershipService.ts
   test/
     setup.ts
+vite-plugins/                   # pluginy Vite wspólne dla vite.config.ts i vitest.config.ts
 ```
 
 Każdy komponent w `shared/components` i `features/*` ma własny folder:
@@ -130,7 +131,7 @@ Na tym etapie dane pochodzą z plików JSON w `src/data/mocks/`. Dostęp do dany
 Sugerowany kształt danych (do rozbudowy w kolejnych etapach):
 
 - `Club` — nazwa, opis/historia, adres hali, zarząd, sponsorzy
-- `Player` — imię, nazwisko, numer, pozycja, zdjęcie (placeholder)
+- `Player` — imię, nazwisko, numer, pozycja, zdjęcie (placeholder), opcjonalne drugie zdjęcie po najechaniu (`hoverPhotoSrc`, dopisywane przez `teamService`, patrz niżej)
 - `ContactInfo` — adres, telefon, e-mail, link do mapy
 - `Patron` — nazwa wspierającego, poziom wsparcia (`tier`: 1 — Mecenas, 2 — Darczyńca, 3 — Przyjaciel Klubu; analogicznie do `Sponsor`), opcjonalna krótka wiadomość
 - `PartnershipContent` — treść zakładki Zostań Partnerem: tekst wprowadzenia, lista korzyści, pakiety partnerskie (`PartnershipTier[]` — nazwa, opis, lista świadczeń), tekst i lista form współpracy
@@ -138,6 +139,8 @@ Sugerowany kształt danych (do rozbudowy w kolejnych etapach):
 `SponsorsSection` (loga sponsorów klubu) renderowany jest **raz, na poziomie `SectionLayout`** — tuż nad stopką, na każdej zakładce sekcji (Klub, Drużyna, Kontakt, Przyjaciele, Zostań Partnerem, Media). Dane klubu (`clubName`, `sponsors`) pobierane są w `routes/mezczyzni/layout.tsx` (layout route `/mezczyzni`, patrz sekcja 4) przez `useClubData` i przekazywane do `SectionLayout`. Poszczególne zakładki (np. `ClubInfo`, `PatronsInfo`) **nie** renderują własnej kopii tego komponentu.
 
 Hooki danych (`useTeamRoster`, `useContactInfo`...) są cienkimi nakładkami na `shared/hooks/useSectionData` i zwracają `{ data, loading, error, retry }`. Każda zmiana sekcji i każde ponowienie to nowe zapytanie z własnym numerem i liczy się tylko jego wynik (spóźnione odpowiedzi są ignorowane), a puste listy są stałymi modułu (stabilna tożsamość `data`). `apiClient` przerywa zapytanie po 10 s (`API_TIMEOUT_MS`), więc zawieszony serwer też kończy się błędem, a nie wiecznym ładowaniem. Nieudane zapytanie daje `error: true` i wpis w konsoli (`console.error` z nazwą zapytania). Zakładka chowa wtedy tylko sekcje zbudowane z nieudanego zapytania — `ClubInfo`/`TeamRoster` dostają `null` zamiast danych — a na Klubie w ich miejscu pojawia się `shared/components/PartialDataNotice` („Nie udało się wczytać składu drużyny, meczów i tabeli ligowej.” + „Spróbuj ponownie”). Pełny komunikat `shared/components/ErrorState` pojawia się, gdy padła główna treść zakładki: jedyne źródło danych (Kontakt, Przyjaciele, Zostań Partnerem), zawodnicy na Drużynie albo zapytania layoutu na Klubie (dane klubu i treść hero, przekazywane przez kontekst `Outlet` jako `loadError`/`retryLoad`). Oba komunikaty używają `shared/components/RetryButton`, który ponawia tylko nieudane zapytania i przenosi fokus do `<main>` (`MAIN_CONTENT_ID`), bo sam przycisk znika. Na innych zakładkach błąd danych layoutu nie zasłania treści: hero bez treści nie rysuje pustego `h1` ani przycisku, a etykiety `SponsorsSection` pomijają brakującą nazwę klubu. Na razie przez API idą mecze, przyjaciele, tabela i zawodnicy; pozostałe serwisy czytają lokalne mocki. `LoadingState` i `ErrorState` zajmują pełną wysokość okna (animacja ładowania w środku górnych 70%), żeby pasek sponsorów pod nimi nie wskakiwał w widok i nie wyskakiwał po zmianie treści (CLS). Panel komunikatu (404, błąd) i pełny przycisk dzielą style z `shared/theme/_messagePanel.scss` i `_buttons.scss`.
+
+**Drugie zdjęcie po najechaniu:** plik `<nazwa>_2.jpg` obok `<nazwa>.jpg` w `public/images/team/` (te same wymiary i rozszerzenie). Plugin `quick-tsw:hover-photos` (`vite-plugins/hoverPhotos.ts`) przy buildzie i w dev udostępnia listę plików `_2` jako moduł `virtual:hover-photos`, a `withHoverPhoto` (`shared/utils/hoverPhoto.ts`) w `teamService` i `staffService` dopisuje na jej podstawie `hoverPhotoSrc` — bez zmian w panelu i bez zapytań o pliki, których nie ma. Nazwę pliku wyznacza `photoSrc`: u zawodników ustawiany w panelu, u sztabu w mocku. Nowy plik `_2` działa dopiero po buildzie i wdrożeniu. Efekt na kartach Drużyny daje wspólny mixin `shared/theme/_photoSwap.scss`: zmiana ostrości po najechaniu albo fokusie z klawiatury (`:focus-visible`, a nie `:focus-within`, żeby po kliknięciu w profil nie zostawało drugie zdjęcie), samo przenikanie przy `prefers-reduced-motion`; na ekranach bez hovera (telefony) drugie zdjęcie się nie pobiera.
 
 ## 7. Konwencje komponentów
 
@@ -194,7 +197,7 @@ Pre-commit (Husky + lint-staged): `eslint --fix`, `stylelint --fix`, `prettier -
 - **Nagłówki:** `h1` Klubu to sam slogan z danych — bez ukrytego tekstu ze słowami kluczowymi (Google traktuje taki tekst jako spam); słowa kluczowe są w tytule, opisie i danych strukturalnych. `h2` najbliższego meczu ma ukryty wizualnie prefiks „Najbliższy mecz: ” dla czytników ekranu (sama nazwa rywala nie mówi, czego dotyczy sekcja).
 - **Linki do sponsorów** mają `rel="sponsored"` (wymóg Google dla płatnych linków).
 - **Tytuły** do 60 znaków, opisy do 160 (pilnują testy w `pageMeta.test.ts`).
-- **Obrazy:** zdjęcia zawodników/sztabu maks. 864 px szerokości (największe wyświetlenie to ok. 858 px przy ekranie 3×), tła 1600 px, PNG herbu/faviconu z paletą 256 kolorów. Nowe zdjęcia przygotowuj tak samo.
+- **Obrazy:** zdjęcia zawodników/sztabu (także drugie, `_2`) maks. 864 px szerokości (największe wyświetlenie to ok. 858 px przy ekranie 3×), JPEG progresywny w jakości ok. 78 i bez metadanych z aparatu (ok. 65–130 kB), tła 1600 px, PNG herbu/faviconu z paletą 256 kolorów. Nowe zdjęcia przygotowuj tak samo.
 
 ## 13. Otwarte decyzje do potwierdzenia przez klub/zespół
 

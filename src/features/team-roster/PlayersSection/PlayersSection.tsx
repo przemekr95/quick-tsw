@@ -69,9 +69,13 @@ export function PlayersSection({ players }: PlayersSectionProps) {
               <ul aria-labelledby={headingId} className={styles.grid}>
                 {group.players.map((player) => (
                   <li
-                    className={
-                      player.profileUrl ? `${styles.card} ${styles.cardLinked}` : styles.card
-                    }
+                    className={[
+                      styles.card,
+                      player.profileUrl && styles.cardLinked,
+                      player.hoverPhotoSrc && styles.cardSwap,
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
                     key={`${player.number}-${player.lastName}`}
                   >
                     <img
@@ -80,6 +84,14 @@ export function PlayersSection({ players }: PlayersSectionProps) {
                       loading="lazy"
                       src={player.photoSrc}
                     />
+                    {player.hoverPhotoSrc && (
+                      <img
+                        alt=""
+                        className={styles.hoverImage}
+                        loading="lazy"
+                        src={player.hoverPhotoSrc}
+                      />
+                    )}
                     <span aria-hidden="true" className={styles.number}>
                       {player.number}
                     </span>

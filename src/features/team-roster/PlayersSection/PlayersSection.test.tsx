@@ -88,4 +88,21 @@ describe('PlayersSection', () => {
 
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
+
+  it('adds the second photo, hidden from screen readers, when the player has one', () => {
+    const hoverPhotoSrc = '/images/team/jan_kowalski_2.jpg';
+
+    render(<PlayersSection players={[{ ...players[1], hoverPhotoSrc }]} />);
+
+    const card = screen.getByRole('listitem');
+
+    expect(within(card).getAllByRole('img')).toHaveLength(1);
+    expect(within(card).getByRole('presentation')).toHaveAttribute('src', hoverPhotoSrc);
+  });
+
+  it('shows a single photo when the player has no second one', () => {
+    render(<PlayersSection players={[players[1]]} />);
+
+    expect(screen.queryByRole('presentation')).not.toBeInTheDocument();
+  });
 });

@@ -146,6 +146,32 @@ describe('ClubInfo', () => {
     expect(screen.getByText('MUKS ISKIERKA Tarnów')).toBeInTheDocument();
   });
 
+  it('shows the next match right after the club intro, before the roster preview', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <ClubInfo
+          club={club}
+          landingContent={landingContent}
+          matches={matches}
+          players={players}
+          onRetry={() => {}}
+          section="mezczyzni"
+          standings={standings}
+        />
+      </MemoryRouter>,
+    );
+
+    const headings = within(container)
+      .getAllByRole('heading', { level: 2 })
+      .map((heading) => heading.textContent);
+
+    expect(headings.slice(0, 3)).toEqual([
+      'Nazwa Klubu',
+      'Najbliższy mecz: MKS Set Nowa Wieś',
+      'Poznaj drużynę',
+    ]);
+  });
+
   it('shows the form of the next opponent from the standings', () => {
     const ownForm: MatchFormResult[] = ['W', 'W', 'W', 'W', 'W'];
     const { container } = render(

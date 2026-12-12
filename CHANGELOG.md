@@ -6,7 +6,14 @@ Zmiany na publicznej stronie, najnowsze na górze. Data to dzień wdrożenia na 
 
 ### Dodane
 
+- Drużyna: po najechaniu na kartę zawodnika lub członka sztabu pojawia się drugie zdjęcie, z efektem zmiany ostrości. Karty bez drugiego zdjęcia bez zmian.
 - Ostatnie wyniki: „Nasza forma” przy nagłówku – 5 ostatnich meczów ligowych (bez sparingów), od najstarszego, liczona z wyników meczów. Forma rywala przy najbliższym meczu bez zmian (z panelu).
+
+### Zmienione
+
+- Klub: najbliższy mecz wyżej, zaraz pod opisem klubu (nad „Poznaj drużynę”).
+- Drużyna: nowe zdjęcia zawodników i sztabu.
+- Kontakt: koordynator sekcji (Przemysław Rura) ma swoje zdjęcie zamiast zdjęcia zastępczego.
 
 ## 2026-11-26
 
