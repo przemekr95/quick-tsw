@@ -4,6 +4,12 @@
   "board": ["[Prezes]", "[Trener główny]", "[Kierownik sekcji]"],
   "sponsors": [
     {
+      "name": "ASTOR",
+      "tier": 1,
+      "logoSrc": "/images/sponsors/ASTOR-norm.jpg",
+      "websiteUrl": "https://www.astor.com.pl/"
+    },
+    {
       "name": "VIPBusik",
       "tier": 1,
       "logoSrc": "/images/sponsors/vipBusik.png",
