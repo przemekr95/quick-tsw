@@ -7,6 +7,7 @@ Zmiany na publicznej stronie, najnowsze na górze. Data to dzień wdrożenia na 
 ### Dodane
 
 - Sponsorzy: logo firmy ASTOR z linkiem do jej strony.
+- Klub: pod tabelą ligową sekcja „Zagraj online” z linkiem do naszej gry w siatkówkę plażową.
 
 ## 2026-12-12
 

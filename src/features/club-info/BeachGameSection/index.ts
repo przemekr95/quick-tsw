@@ -1,0 +1,1 @@
+export { BeachGameSection } from './BeachGameSection';

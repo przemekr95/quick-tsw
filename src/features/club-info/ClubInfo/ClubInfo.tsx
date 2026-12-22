@@ -16,6 +16,7 @@ import { opponentForm } from '../../../shared/utils/standings';
 import { siteBaseUrl } from '../../../shared/utils/sitePages';
 import { nextMatchJsonLd } from '../../../shared/utils/structuredData';
 import { AboutSection } from '../AboutSection';
+import { BeachGameSection } from '../BeachGameSection';
 import { JoinSection } from '../JoinSection';
 import { NextMatchSection } from '../NextMatchSection';
 import { RecentResultsSection } from '../RecentResultsSection';
@@ -113,6 +114,8 @@ export function ClubInfo(props: ClubInfoProps) {
         )}
 
         {standings && <StandingsSection standings={standings} />}
+
+        <BeachGameSection />
       </div>
     </section>
   );

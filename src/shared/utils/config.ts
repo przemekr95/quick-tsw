@@ -43,6 +43,9 @@ export const FOOTER_LINKS = [
 // Tabela ligowa pochodzi z MZPS (backend pobiera ją sam); link pod tabelą podaje źródło.
 export const STANDINGS_SOURCE_URL = 'https://www.mzps.pl/strefa-rozgrywek/ii-liga-mezczyzn/';
 
+// Gra w siatkówkę plażową (osobna aplikacja). Adres tymczasowy — podmienić przed wdrożeniem na produkcję.
+export const BEACH_GAME_URL = 'https://ivy261-3003.mikrus.cloud/';
+
 // Strefa zawodnika to osobna aplikacja (repo quick-tsw-konto) na tej samej domenie.
 export const ACCOUNT_URL = '/konto/';
 
